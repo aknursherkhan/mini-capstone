@@ -18,10 +18,6 @@ The pipeline has two versions. V1 (in `scripts/`) was my first attempt using bin
 
 ```
 mini_capstone/
-├── camera_roll/          # unposted photos used for scoring
-├── instagram_posts/      # Instagram archive (source of taste profile)
-├── embeddings/           # v1 CLIP embeddings
-├── embeddings_v2/        # v2 CLIP embeddings + quality features
 ├── results/              # v1 outputs
 ├── results_v2/           # v2 outputs: ranked list, visualizations, self-evaluation
 ├── scripts/              # v1 pipeline (kept for documentation purposes)
@@ -33,8 +29,11 @@ mini_capstone/
     ├── 2_build_taste_profile.py
     ├── 3_recommend_v2.py
     ├── 4_self_evaluate.py
-    └── 5_ltr_rerank.py   # v3 experiment (learned re-ranker, performed worse)
+    ├── 4_self_evaluate_v3.py
+    └── 5_ltr_rerank.py   # v3 experiment (learned re-ranker)
 ```
+
+Note: `camera_roll/`, `instagram_posts/`, and `embeddings*/` folders are excluded from the repo via `.gitignore` since they contain personal photos and large binary files. You will need to supply your own data to run the pipeline.
 
 ## Setup
 
@@ -92,11 +91,10 @@ My results with 65 Instagram posts and ~200 camera roll photos:
 |-------|-------------|-------------|
 | v1 (binary classifier) | ~0.20 | ~0.20 |
 | v2 (similarity + quality) | 0.60 | 0.60 |
-| v3 (learned re-ranker) | 0.30 | 0.25 |
 
-V3 performed worse because with only 20 self-labeled examples, the re-ranker overfit. More labeled data would be needed before supervised re-ranking is worth trying.
+V3 (`5_ltr_rerank.py`) trains a learned re-ranker on top of self-evaluation labels and adds a diversity filter to avoid near-duplicate recommendations. With only 20 labeled examples the re-ranker is likely to overfit, so v2 remains the recommended pipeline unless you have substantially more labeled data.
 
 ## Notes
 
 - V1 scripts are kept in `scripts/` intentionally as documentation of the failed approach
-- Tunable parameters are at the top of each script (number of clusters, similarity vs. quality weight, etc.)
+- Tunable parameters are at the top of each script (number of clusters, similarity vs. quality weight, diversity threshold, etc.)
