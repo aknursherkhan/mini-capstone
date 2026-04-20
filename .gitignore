@@ -1,0 +1,9 @@
+camera_roll/
+instagram_posts/
+embeddings/
+embeddings_v2/
+results_v2/taste_profile.pkl
+results_v2/ltr_model_v3.pkl
+results/model.pkl
+*.npy
+.DS_Store
